@@ -1,0 +1,221 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  background: #1a1a2e;
+  font-family: "Comic Sans MS", "Chalkboard SE", cursive;
+  color: white;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+}
+
+/* EKRAN LOGOWANIA */
+#login-screen {
+  position: fixed;
+  inset: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: max(20px, env(safe-area-inset-top)) 20px max(20px, env(safe-area-inset-bottom));
+  background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  overflow-y: auto;
+}
+
+#login-screen h1 {
+  font-size: clamp(2rem, 8vw, 2.8rem);
+  margin-bottom: 25px;
+  text-shadow: 4px 4px 0 #ff00aa, -2px -2px 0 #00ffcc;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+#login-box {
+  width: 100%;
+  max-width: 420px;
+  background: rgba(255,255,255,0.08);
+  border: 3px dashed #ff00aa;
+  padding: clamp(20px, 6vw, 40px);
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 0 40px #ff00aa66;
+}
+
+#login-box p {
+  margin-bottom: 15px;
+  font-size: 1.1rem;
+}
+
+#password {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  min-width: 0;
+  margin: 0 auto;
+  font-size: 16px;
+  padding: 14px 12px;
+  border: 3px solid #00ffcc;
+  background: #111;
+  color: #00ffcc;
+  border-radius: 10px;
+  outline: none;
+  text-align: center;
+  font-family: inherit;
+}
+
+#password:focus {
+  box-shadow: 0 0 15px #00ffcc;
+}
+
+#password::placeholder {
+  color: #00ffcc88;
+}
+
+button {
+  margin-top: 20px;
+  width: 100%;
+  max-width: 260px;
+  min-height: 48px;
+  padding: 12px 25px;
+  font-size: 1.2rem;
+  background: #ff00aa;
+  color: white;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: bold;
+  box-shadow: 0 5px 0 #aa0066;
+  transition: transform 0.1s, box-shadow 0.1s;
+  touch-action: manipulation;
+}
+
+button:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #aa0066;
+}
+
+#error {
+  color: #ff5555;
+  margin-top: 15px;
+  font-size: 1rem;
+  display: none;
+}
+
+/* GŁÓWNA STRONA */
+#main {
+  display: none;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: #1a1a2e;
+  isolation: isolate;
+}
+
+/* LATAJĄCE ZDJĘCIA */
+.flying-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: var(--image-size);
+  height: var(--image-size);
+  max-width: none;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  will-change: transform;
+  z-index: 2;
+  filter: drop-shadow(0 0 8px #00ffcc88);
+}
+
+/* NAPIS */
+.greeting {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 95%;
+  font-size: clamp(2rem, 8vw, 5.5rem);
+  text-align: center;
+  z-index: 10;
+  color: white;
+  text-shadow:
+    0 0 10px #ff00aa,
+    0 0 20px #ff00aa,
+    0 0 40px #00ffcc,
+    4px 4px 0 #000;
+  animation: pulse 2s ease-in-out infinite;
+  line-height: 1.3;
+  pointer-events: none;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.05); }
+}
+
+/* GWIAZDY */
+.star {
+  position: absolute;
+  color: #00fff7;
+  text-shadow: 0 0 15px #00fff7, 0 0 30px #00fff7;
+  animation: fly linear infinite;
+  opacity: 0.9;
+  user-select: none;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes fly {
+  0% {
+    transform: translateY(100vh) rotate(0deg) scale(0.5);
+    opacity: 0;
+  }
+  10%, 90% { opacity: 1; }
+  100% {
+    transform: translateY(-20vh) rotate(720deg) scale(1.3);
+    opacity: 0;
+  }
+}
+
+.subtitle {
+  position: absolute;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  left: 0;
+  width: 100%;
+  padding: 0 10px;
+  text-align: center;
+  font-size: clamp(0.85rem, 3vw, 1.2rem);
+  color: #00ffcc;
+  opacity: 0.7;
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* TELEFONY */
+@media (max-width: 600px) {
+  #login-screen h1 { margin-bottom: 20px; }
+  #login-box { border-width: 2px; }
+  .greeting { font-size: clamp(2rem, 10vw, 3.5rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .star, .greeting { animation: none; }
+}
